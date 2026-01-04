@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Vocabulary Test</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.6;
+}
+h2 { text-align: center; }
+.question { margin-bottom: 20px; }
+.hint {
+  display: none;
+  font-size: 14px;
+  color: #555;
+  margin-top: 5px;
+}
+button.hint-btn {
+  margin-top: 5px;
+  font-size: 13px;
+}
+#timer {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: red;
+}
+button.submit {
+  display: block;
+  margin: 30px auto;
+  padding: 10px 25px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2>📘 Vocabulary Test</h2>
+<p id="timer">⏱ 남은 시간: 5:00</p>
+
+<form id="quiz">
+
+<div class="question">
+<p>1. prospective의 뜻은?</p>
+<label><input type="radio" name="q1" value="0"> 만족한</label><br>
+<label><input type="radio" name="q1" value="1"> 예상되는</label><br>
+<label><input type="radio" name="q1" value="2"> 비정기적인</label><br>
+<label><input type="radio" name="q1" value="3"> 전적으로</label>
+</div>
+
+<div class="question">
+<p>2. corporation의 뜻은?</p>
+<label><input type="radio" name="q2" value="0"> 행정</label><br>
+<label><input type="radio" name="q2" value="1"> 회사</label><br>
+<label><input type="radio" name="q2" value="2"> 직원</label><br>
+<label><input type="radio" name="q2" value="3"> 생산성</label>
+</div>
+
+<div class="question">
+<p>3. personnel의 뜻은?</p>
+<label><input type="radio" name="q3" value="0"> 행정 부서</label><br>
+<label><input type="radio" name="q3" value="1"> 직원, 인원</label><br>
+<label><input type="radio" name="q3" value="2"> 이직률</label><br>
+<label><input type="radio" name="q3" value="3"> 장기 결근</label>
+</div>
+
+<!-- 주관식 문제 + 힌트 -->
+
+<div class="question">
+<p>4. The project is still __________.</p>
+<input type="text" name="q4">
+<button type="button" class="hint-btn" onclick="showHint(4)">힌트 보기</button>
+<div class="hint" id="hint4">👉 진행 중인 (첫 글자: i)</div>
+</div>
+
+<div class="question">
+<p>5. Better working conditions increase employee __________.</p>
+<input type="text" name="q5">
+<button type="button" class="hint-btn" onclick="showHint(5)">힌트 보기</button>
+<div class="hint" id="hint5">👉 생산성 (첫 글자: p)</div>
+</div>
+
+<div class="question">
+<p>6. He visits his parents __________.</p>
+<input type="text" name="q6">
+<button type="button" class="hint-btn" onclick="showHint(6)">힌트 보기</button>
+<div class="hint" id="hint6">👉 비정기적으로 (첫 글자: i)</div>
+</div>
+
+<div class="question">
+<p>7. The disease can be __________.</p>
+<input type="text" name="q7">
+<button type="button" class="hint-btn" onclick="showHint(7)">힌트 보기</button>
+<div class="hint" id="hint7">👉 생명을 위협하는 (첫 글자: l)</div>
+</div>
+
+<div class="question">
+<p>8. I __________ agree with your opinion.</p>
+<input type="text" name="q8">
+<button type="button" class="hint-btn" onclick="showHint(8)">힌트 보기</button>
+<div class="hint" id="hint8">👉 전적으로 (첫 글자: a)</div>
+</div>
+
+<div class="question">
+<p>9. She is very __________ with the result.</p>
+<input type="text" name="q9">
+<button type="button" class="hint-btn" onclick="showHint(9)">힌트 보기</button>
+<div class="hint" id="hint9">👉 만족한 (첫 글자: s)</div>
+</div>
+
+<div class="question">
+<p>10. Stress at work increases employee __________.</p>
+<input type="text" name="q10">
+<button type="button" class="hint-btn" onclick="showHint(10)">힌트 보기</button>
+<div class="hint" id="hint10">👉 장기 결근 (첫 글자: a)</div>
+</div>
+
+<div class="question">
+<p>11. The company is worried about high employee __________.</p>
+<input type="text" name="q11">
+<button type="button" class="hint-btn" onclick="showHint(11)">힌트 보기</button>
+<div class="hint" id="hint11">👉 이직률 (첫 글자: t)</div>
+</div>
+
+<div class="question">
+<p>12. The school __________ handled the issue.</p>
+<input type="text" name="q12">
+<button type="button" class="hint-btn" onclick="showHint(12)">힌트 보기</button>
+<div class="hint" id="hint12">👉 행정 부서 (첫 글자: a)</div>
+</div>
+
+<button type="button" class="submit" onclick="submitQuiz()">제출</button>
+
+</form>
+
+<script>
+let time = 300;
+
+const answers = [
+  "1", "1", "1",
+  "in progress",
+  "productivity",
+  "irregularly",
+  "life-threatening",
+  "altogether",
+  "satisfied",
+  "absenteeism",
+  "turnover",
+  "administration"
+];
+
+function showHint(num) {
+  document.getElementById("hint" + num).style.display = "block";
+}
+
+const timer = setInterval(() => {
+  let min = Math.floor(time / 60);
+  let sec = time % 60;
+  document.getElementById("timer").textContent =
+    `⏱ 남은 시간: ${min}:${sec < 10 ? "0" + sec : sec}`;
+  time--;
+  if (time < 0) submitQuiz();
+}, 1000);
+
+function submitQuiz() {
+  clearInterval(timer);
+  let score = 0;
+  const form = document.forms.quiz;
+
+  for (let i = 1; i <= 12; i++) {
+    let user = form["q" + i].value;
+    if (user && user.toLowerCase().trim() === answers[i - 1]) {
+      score++;
+    }
+  }
+  alert("시험 종료!\n점수: " + score + " / 12");
+}
+</script>
+
+</body>
+</html>
